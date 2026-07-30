@@ -1,0 +1,17 @@
+# The page itself is a single static file at the repo root — nothing to
+# build there. Two serverless functions handle storing bookings in a
+# shared store and sending confirmation/notification emails; Netlify
+# installs their dependency (@netlify/blobs) and bundles them automatically.
+[build]
+  publish = "."
+  command = ""
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"

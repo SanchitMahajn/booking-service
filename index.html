@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellhouse Studio — Book a Session</title>
+<meta name="theme-color" content="#6E1F32">
+<meta name="description" content="Book a portrait or branding photography session at Bellhouse Studio.">
+<meta property="og:title" content="Bellhouse Studio — Book a Session">
+<meta property="og:description" content="Portrait and branding photography, by appointment. Pick a session type, a day, and a time.">
+<meta property="og:type" content="website">
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --paper:#EAE6E9;
+    --card:#FCFAFB;
+    --ink:#1B1418;
+    --ink-soft:#4A3C43;
+    --mute:#8A7E85;
+    --rule:#CFC6CC;
+    --rule-soft:#E0D9DE;
+    --oxblood:#6E1F32;
+    --oxblood-tint:#F0E2E6;
+    --brass:#A8792E;
+    --shadow:14 8 12;
+
+    --display:"Hoefler Text","Baskerville","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --body:"Avenir Next","Avenir","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#151013;
+      --card:#1F181C;
+      --ink:#F0E9EC;
+      --ink-soft:#C6B9BF;
+      --mute:#9A8B92;
+      --rule:#392E34;
+      --rule-soft:#2A2227;
+      --oxblood:#D97389;
+      --oxblood-tint:#2E1D23;
+      --brass:#D8A54E;
+      --shadow:0 0 0;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#151013; --card:#1F181C; --ink:#F0E9EC; --ink-soft:#C6B9BF;
+    --mute:#9A8B92; --rule:#392E34; --rule-soft:#2A2227;
+    --oxblood:#D97389; --oxblood-tint:#2E1D23; --brass:#D8A54E; --shadow:0 0 0;
+  }
+  :root[data-theme="light"]{
+    --paper:#EAE6E9; --card:#FCFAFB; --ink:#1B1418; --ink-soft:#4A3C43;
+    --mute:#8A7E85; --rule:#CFC6CC; --rule-soft:#E0D9DE;
+    --oxblood:#6E1F32; --oxblood-tint:#F0E2E6; --brass:#A8792E; --shadow:14 8 12;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.5;
+    padding:clamp(12px,4vw,44px) clamp(12px,4vw,24px);
+    display:flex; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .sheet{
+    width:100%; max-width:560px; background:var(--card);
+    border:1px solid var(--rule);
+    box-shadow:0 1px 0 rgba(var(--shadow) / .04), 0 18px 40px -24px rgba(var(--shadow) / .28);
+  }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--mute); margin:0;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{ padding:clamp(24px,6vw,38px) clamp(20px,5vw,34px) 22px; text-align:center; border-bottom:1px solid var(--rule) }
+  .brand{
+    display:inline-flex; flex-direction:column; align-items:center; gap:11px;
+    background:none; border:0; padding:9px 16px; margin:0 0 5px; cursor:pointer;
+    border-radius:4px; transition:background .15s;
+  }
+  .brand:hover{ background:var(--oxblood-tint) }
+  .brand:hover .eyebrow{ color:var(--oxblood) }
+  .brand:focus-visible{ outline:2px solid var(--oxblood); outline-offset:3px }
+  .brand .eyebrow{ transition:color .15s }
+  .crest{
+    width:34px; height:34px; border:1px solid var(--brass);
+    border-radius:50%; display:grid; place-items:center;
+    font-family:var(--display); font-size:15px; color:var(--brass); letter-spacing:.02em;
+  }
+  .masthead h1{
+    font-family:var(--display); font-weight:400; font-size:clamp(26px,7.5vw,34px);
+    line-height:1.1; margin:12px 0 0; letter-spacing:-.01em; text-wrap:balance;
+  }
+  .masthead .dek{
+    margin:14px auto 0; max-width:44ch; font-size:14px; line-height:1.6; color:var(--ink-soft);
+  }
+  .info-strip{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px;
+    margin:22px 0 0; padding:12px 0 0; border-top:1px solid var(--rule-soft);
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.11em;
+    text-transform:uppercase; color:var(--mute);
+  }
+  .info-strip b{ color:var(--ink); font-weight:400 }
+
+  /* ---------- progress rail ---------- */
+  .rail{ display:flex; border-bottom:1px solid var(--rule); background:var(--card) }
+  .rail div{
+    flex:1; padding:11px 6px; text-align:center;
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--mute); border-right:1px solid var(--rule-soft);
+    transition:color .2s, background .2s;
+  }
+  .rail div:last-child{ border-right:0 }
+  .rail div[data-on="1"]{ color:var(--oxblood); background:var(--oxblood-tint) }
+  .rail div[data-done="1"]{ color:var(--ink-soft) }
+  .rail span{ opacity:.55; margin-right:5px }
+
+  /* ---------- steps ---------- */
+  .step{ display:none; padding:clamp(20px,5vw,32px) clamp(18px,5vw,34px) clamp(24px,6vw,34px) }
+  .step[data-on="1"]{ display:block; animation:rise .26s ease both }
+  @keyframes rise{ from{ opacity:0; transform:translateY(7px) } to{ opacity:1; transform:none } }
+
+  .step > h2{
+    font-family:var(--display); font-weight:400; font-size:20px;
+    margin:6px 0 4px; letter-spacing:-.005em;
+  }
+  .step > .hint{ margin:0 0 20px; font-size:13px; color:var(--mute); line-height:1.55 }
+
+  /* ---------- session menu ---------- */
+  .menu{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--rule-soft) }
+  .item{
+    display:block; width:100%; text-align:left; cursor:pointer;
+    background:none; border:0; border-bottom:1px solid var(--rule-soft);
+    padding:15px 2px; font:inherit; color:inherit;
+    transition:background .16s, padding-left .16s;
+  }
+  .item:hover{ background:var(--oxblood-tint); padding-left:10px }
+  .item:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+  .item-top{ display:flex; align-items:baseline; gap:10px }
+  .item-name{ font-family:var(--display); font-size:17.5px; flex:1 }
+  .item-dur{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
+    color:var(--oxblood); white-space:nowrap; text-transform:uppercase;
+  }
+  .item-note{ font-size:12.5px; color:var(--mute); margin-top:3px; line-height:1.5 }
+  .tag{
+    display:inline-block; margin-top:7px; padding:2.5px 7px; border:1px solid var(--brass);
+    font-family:var(--mono); font-size:8.5px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--brass);
+  }
+
+  /* ---------- calendar ---------- */
+  .month{ margin-bottom:6px }
+  .cal-nav{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    margin:0 0 14px;
+  }
+  .cal-nav-btn{
+    flex:none; width:34px; height:34px; border:1px solid var(--rule); background:none;
+    border-radius:2px; cursor:pointer; color:var(--ink); font-family:var(--mono); font-size:15px;
+    display:grid; place-items:center; transition:border-color .14s, color .14s;
+  }
+  .cal-nav-btn:hover:not(:disabled){ border-color:var(--oxblood); color:var(--oxblood) }
+  .cal-nav-btn:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+  .cal-nav-btn:disabled{ opacity:.35; cursor:default }
+  .month-name{
+    font-family:var(--display); font-size:16.5px; font-weight:400;
+    margin:0; text-align:center; flex:1;
+  }
+  .month-name em{ font-family:var(--mono); font-style:normal; font-size:10px; letter-spacing:.12em; color:var(--mute); display:block; margin-top:2px }
+  .dow, .grid{ display:grid; grid-template-columns:repeat(7,1fr) }
+  .dow{ border-bottom:1px solid var(--rule); margin-bottom:5px }
+  .dow span{
+    text-align:center; padding:7px 0;
+    font-family:var(--mono); font-size:9px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--mute);
+  }
+  .grid{ gap:2px }
+  .day{
+    aspect-ratio:1; border:0; background:none; font-family:var(--mono); font-size:13px;
+    color:var(--ink); cursor:pointer; border-radius:2px; padding:0;
+    display:grid; place-items:center; position:relative;
+    transition:background .14s, color .14s;
+  }
+  .day:hover:not(:disabled){ background:var(--oxblood-tint); color:var(--oxblood) }
+  .day:focus-visible{ outline:2px solid var(--oxblood); outline-offset:-2px }
+  .day:disabled{ cursor:default; color:var(--rule) }
+  .day.void{ color:transparent }
+  .day.blocked::after{
+    content:""; position:absolute; left:26%; right:26%; top:50%; height:1px;
+    background:var(--rule);
+  }
+  .day[aria-pressed="true"]{ background:var(--oxblood); color:var(--card) }
+  .day[aria-pressed="true"]:hover{ background:var(--oxblood); color:var(--card) }
+
+  .slots-wrap{
+    border-top:1px solid var(--rule); margin-top:4px; padding-top:20px;
+    animation:rise .24s ease both;
+  }
+  .slots{ display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:7px; margin-top:13px }
+  .slot{
+    padding:14px 4px; min-height:46px; border:1px solid var(--rule); background:none; cursor:pointer;
+    font-family:var(--mono); font-size:12px; color:var(--ink); border-radius:2px;
+    transition:border-color .14s, background .14s, color .14s;
+  }
+  .slot:hover{ border-color:var(--oxblood); color:var(--oxblood); background:var(--oxblood-tint) }
+  .slot:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+
+  /* ---------- custom time ---------- */
+  .custom{ border-top:1px solid var(--rule-soft); margin-top:20px; padding-top:18px }
+  .custom .row{ display:flex; gap:8px; margin-top:11px }
+  .custom input[type="time"]{
+    flex:1; min-width:0; padding:12px 13px; min-height:46px;
+    background:var(--paper); color:var(--ink); border:1px solid var(--rule);
+    border-radius:2px; font-family:var(--mono); font-size:14px;
+  }
+  .custom input[type="time"]:focus{ outline:2px solid var(--oxblood); outline-offset:1px; border-color:var(--oxblood) }
+  .custom button{
+    flex:none; padding:0 17px; min-height:46px; cursor:pointer; border-radius:2px;
+    border:1px solid var(--oxblood); background:var(--oxblood); color:var(--card);
+    font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+  }
+  .custom button:hover{ opacity:.86 }
+  .custom button:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+  .custom .rule-note{ margin:9px 0 0; font-size:11.5px; line-height:1.55; color:var(--mute) }
+  .custom .rule-note[data-err="1"]{ color:var(--oxblood) }
+
+  /* ---------- review / form ---------- */
+  .dl{ border-top:1px solid var(--rule) }
+  .dl > div{
+    display:flex; gap:14px; padding:12px 2px; border-bottom:1px solid var(--rule-soft);
+    align-items:baseline;
+  }
+  .dl dt{
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--mute); width:86px; flex:none; margin:0;
+  }
+  .dl dd{ margin:0; flex:1; font-size:14.5px; font-variant-numeric:tabular-nums }
+  .dl dd b{ font-weight:400; font-family:var(--display); font-size:16px }
+
+  .field{ margin:22px 0 0 }
+  .field label{
+    display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--mute); margin-bottom:7px;
+  }
+  .field input, .field textarea{
+    width:100%; padding:11px 12px;
+    background:var(--paper); color:var(--ink); border:1px solid var(--rule);
+    border-radius:2px; font:inherit; font-size:14px; line-height:1.5;
+  }
+  .field input{ min-height:46px }
+  .field textarea{ min-height:74px; resize:vertical }
+  .field input::placeholder, .field textarea::placeholder{ color:var(--mute); opacity:.85 }
+  .field input:focus, .field textarea:focus{ outline:2px solid var(--oxblood); outline-offset:1px; border-color:var(--oxblood) }
+  .err{
+    margin:7px 0 0; font-size:11.5px; color:var(--oxblood); min-height:14px;
+  }
+  .field-row{ display:flex; gap:12px }
+  .field-row .field{ flex:1; margin-top:0 }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:block; width:100%; padding:15px; cursor:pointer; border-radius:2px;
+    font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase;
+    border:1px solid var(--oxblood); background:var(--oxblood); color:var(--card);
+    transition:opacity .16s;
+  }
+  .btn:hover{ opacity:.86 }
+  .btn:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+  .btn:disabled{ opacity:.5; cursor:default }
+  .btn.ghost{ background:none; color:var(--oxblood) }
+  .btn.quiet{ background:none; color:var(--ink-soft); border-color:var(--rule) }
+  .btn-stack{ display:flex; flex-direction:column; gap:9px; margin-top:24px }
+
+  .back{
+    background:none; border:0; padding:0; cursor:pointer; color:var(--mute);
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .back:hover{ color:var(--oxblood) }
+  .back:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+
+  /* ---------- confirmation ---------- */
+  .stamp{
+    border:1.5px solid var(--brass); color:var(--brass); text-align:center;
+    padding:17px 14px; margin:4px 0 26px;
+    animation:stamp .4s cubic-bezier(.2,1.2,.4,1) both;
+  }
+  @keyframes stamp{ from{ opacity:0; transform:scale(1.3) } to{ opacity:1; transform:scale(1) } }
+  .stamp strong{
+    display:block; font-family:var(--display); font-size:19px; font-weight:400;
+    letter-spacing:.03em; text-transform:uppercase;
+  }
+  .stamp span{
+    display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.16em;
+    text-transform:uppercase; margin-top:5px; opacity:.85;
+  }
+  .ref{ font-family:var(--mono); font-size:14px; letter-spacing:.06em; color:var(--brass) }
+  .note-out{ font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin:20px 0 0 }
+
+  /* ---------- admin ---------- */
+  .admin-lock{ text-align:center; padding:14px 0 6px }
+  .admin-lock input{
+    width:100%; max-width:260px; margin:0 auto; display:block; text-align:center;
+    padding:13px 14px; border-radius:2px; background:var(--paper); color:var(--ink);
+    border:1px solid var(--rule); font-family:var(--mono); font-size:14px; letter-spacing:.08em;
+  }
+  .admin-lock input:focus{ outline:2px solid var(--oxblood); outline-offset:1px; border-color:var(--oxblood) }
+  .admin-lock .btn{ max-width:260px; margin:12px auto 0 }
+  .appts{ border-top:1px solid var(--rule) }
+  .appt-row{
+    display:flex; align-items:center; gap:12px; padding:14px 2px;
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .appt-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px }
+  .appt-ref{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--brass) }
+  .appt-name{ font-family:var(--display); font-size:16px }
+  .appt-when{ font-size:12.5px; color:var(--mute); font-variant-numeric:tabular-nums }
+  .appt-client{ font-size:12.5px; color:var(--ink-soft) }
+  .appt-note{ font-size:12px; color:var(--ink-soft); font-style:italic }
+  .appt-remove{
+    flex:none; width:30px; height:30px; border-radius:50%; border:1px solid var(--rule);
+    background:none; color:var(--mute); cursor:pointer; font-size:16px; line-height:1;
+    display:grid; place-items:center; transition:border-color .15s, color .15s;
+  }
+  .appt-remove:hover{ border-color:var(--oxblood); color:var(--oxblood) }
+  .appt-remove:focus-visible{ outline:2px solid var(--oxblood); outline-offset:2px }
+  .appt-empty{ font-size:13.5px; color:var(--mute); padding:22px 2px; text-align:center; line-height:1.6 }
+
+  /* ---------- footer ---------- */
+  .fine{
+    border-top:1px solid var(--rule); padding:20px clamp(18px,5vw,34px) 26px;
+    font-size:11px; line-height:1.65; color:var(--mute);
+  }
+  .fine p{ margin:0 0 8px }
+  .fine p:last-child{ margin:0 }
+  .fine b{ font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:400 }
+  .fine .admin-link{
+    background:none; border:0; padding:0; cursor:pointer; color:var(--mute);
+    font:inherit; text-decoration:underline; text-underline-offset:2px;
+  }
+  .fine .admin-link:hover{ color:var(--oxblood) }
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
+    background:var(--ink); color:var(--paper); padding:11px 20px; border-radius:2px;
+    font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+    transition:transform .28s cubic-bezier(.2,.9,.3,1); pointer-events:none; z-index:9;
+    max-width:88vw; text-align:center;
+  }
+  .toast[data-on="1"]{ transform:translateX(-50%) translateY(0) }
+
+  [hidden]{ display:none !important }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important }
+  }
+</style>
+</head>
+<body>
+
+<main class="sheet" id="app">
+  <header class="masthead">
+    <button class="brand" type="button" data-goto="1" aria-label="Back to session selection">
+      <span class="crest">B</span>
+      <span class="eyebrow">Bellhouse Studio</span>
+    </button>
+    <h1>Book a Session</h1>
+    <p class="dek">Portrait and branding photography, by appointment. Pick a session type, find an open day, and it's yours — a confirmation lands in your inbox right after.</p>
+    <div class="info-strip">
+      <span>Studio hours <b>Tue&ndash;Sat, 9&ndash;6</b></span>
+      <span>Reply time <b>within 1 business day</b></span>
+      <span>Rescheduling <b>free, any time</b></span>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Progress">
+    <div data-step="1"><span>1</span>Session</div>
+    <div data-step="2"><span>2</span>Time</div>
+    <div data-step="3"><span>3</span>Details</div>
+  </nav>
+
+  <!-- STEP 1 -->
+  <section class="step" data-panel="1" aria-labelledby="h1s">
+    <h2 id="h1s">Choose a session</h2>
+    <p class="hint">Every session includes a short pre-shoot call to talk through what you need. Not sure which one? The Discovery Call is free and we'll figure it out together.</p>
+    <div class="menu" id="menu"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-panel="2" aria-labelledby="h2s">
+    <button class="back" data-goto="1">&larr; Change session</button>
+    <h2 id="h2s">Find a time</h2>
+    <p class="hint" id="step2hint"></p>
+    <div id="calendar"></div>
+    <div id="slotsHost"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-panel="3" aria-labelledby="h3s">
+    <button class="back" data-goto="2">&larr; Change the day</button>
+    <h2 id="h3s">Confirm your booking</h2>
+    <p class="hint">Nothing is booked until you submit below.</p>
+    <dl class="dl" id="review"></dl>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="clientName">Your name</label>
+        <input id="clientName" type="text" placeholder="Full name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="clientEmail">Email</label>
+        <input id="clientEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+    </div>
+    <p class="err" id="formErr"></p>
+
+    <div class="field">
+      <label for="note">Anything we should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <textarea id="note" placeholder="e.g. this is for a book cover, I'll have two outfit changes, I'm bringing my dog"></textarea>
+    </div>
+    <!-- Honeypot: hidden from real visitors and screen readers, but visible
+         to a form-filling bot's parser. Left blank = human. -->
+    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+      <label for="company">Company</label>
+      <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="btn-stack">
+      <button class="btn" id="submit">Confirm booking</button>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section class="step" data-panel="4" aria-labelledby="h4s">
+    <div class="stamp">
+      <strong>Booking Confirmed</strong>
+      <span>A copy is on its way to your inbox</span>
+    </div>
+    <h2 id="h4s">You're on the calendar</h2>
+    <p class="hint">Save it to your own calendar so it doesn't slip. If you need to change anything, just reply to the confirmation email.</p>
+    <dl class="dl" id="receipt"></dl>
+    <p class="note-out" id="closer"></p>
+    <div class="btn-stack">
+      <button class="btn" id="icsBtn">Add to my calendar</button>
+      <button class="btn ghost" id="copyBtn">Copy booking link</button>
+      <button class="btn quiet" data-goto="1">Book another session</button>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="step" data-panel="5" aria-labelledby="h5s">
+    <button class="back" data-goto="1">&larr; Back to booking</button>
+    <h2 id="h5s">Studio bookings</h2>
+    <p class="hint">Every session booked, in one place. This view is for the studio only.</p>
+    <div id="adminLock" class="admin-lock">
+      <input id="adminKeyInput" type="password" placeholder="Admin key" aria-label="Admin key" autocomplete="off">
+      <button class="btn" id="adminUnlockBtn" type="button">View bookings</button>
+      <p class="err" id="adminErr"></p>
+    </div>
+    <div id="apptsList" hidden></div>
+  </section>
+
+  <footer class="fine">
+    <p><b>Cancellations &amp; rescheduling</b></p>
+    <p>Life happens — reply to your confirmation email any time to move your session, no charge. We ask for at least 48 hours' notice where possible so the slot can go to someone else.</p>
+    <p style="margin-top:12px">Bellhouse Studio &middot; by appointment only &middot; <button class="admin-link" type="button" id="adminFooterLink">Studio login</button></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     CONFIG
+     ============================================================ */
+  var CONFIG = {
+    STUDIO_NAME: "Bellhouse Studio",
+    MONTHS_AHEAD: 3, // bookable up to 3 months out, one month shown at a time
+
+    // Studio hours — bookings are only offered inside this window, on
+    // days the studio is open. 0=Sun ... 6=Sat.
+    HOURS: { start: "09:00", end: "18:00" },
+    OPEN_DAYS: [2, 3, 4, 5, 6], // Tue, Wed, Thu, Fri, Sat — closed Sun/Mon
+
+    // Specific closures — holidays, maintenance days, vacation. Add or
+    // remove ISO dates as the studio's actual schedule changes.
+    CLOSED_DATES: [
+      "2026-09-07"   // Labor Day
+    ]
+  };
+
+  var TYPES = [
+    { id:"discovery", code:"DC", name:"Discovery Call", dur:15, durLabel:"15 min, free",
+      note:"A quick call to talk through what you need and whether we're a good fit. No pressure, no charge.",
+      slots:["09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"] },
+    { id:"mini", code:"MN", name:"Mini Session", dur:45, durLabel:"45 min",
+      note:"Updated headshots or a quick portrait refresh. One location, one outfit, fast turnaround.",
+      slots:["09:00","10:00","11:00","13:00","14:15","15:30","16:45"] },
+    { id:"signature", code:"SG", name:"Signature Portrait Session", dur:90, durLabel:"1 hr 30",
+      note:"The full portrait experience — studio or on location, up to two outfit changes.",
+      slots:["09:00","11:00","13:00","14:30","16:00"] },
+    { id:"branding", code:"BR", name:"Branding Session", dur:150, durLabel:"2 hr 30",
+      note:"Content for founders and creators — headshots, workspace shots, and a few lifestyle frames in one sitting.",
+      slots:["09:00","13:00"] },
+    { id:"rental", code:"RT", name:"Studio Rental (Half Day)", dur:240, durLabel:"4 hr", saturdayOnly:true,
+      note:"Rent the space and the lighting kit, self-directed. For photographers and small productions.",
+      slots:["09:00","13:30"] },
+    { id:"editorial", code:"ED", name:"Full Editorial Day", dur:0, durLabel:"All day", saturdayOnly:true, allDay:true,
+      note:"A full production day — multiple looks, styling, and a shot list built around your project.",
+      slots:["ALLDAY"] }
+  ];
+
+  var DOW = ["Mo","Tu","We","Th","Fr","Sa","Su"];
+  var MONTH_NAMES = ["January","February","March","April","May","June",
+                     "July","August","September","October","November","December"];
+
+  var state = { type:null, date:null, slot:null, note:"", name:"", email:"" };
+
+  /* ---------- date helpers ---------- */
+  function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function pad(n){ return (n<10?"0":"") + n; }
+  function parseYmd(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function startOfToday(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+  function addMonths(d, n){ return new Date(d.getFullYear(), d.getMonth()+n, d.getDate()); }
+  function prettyDate(d){
+    var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    return days[d.getDay()] + ", " + d.getDate() + " " + MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+  }
+  function pretty12(hhmm){
+    if (hhmm === "ALLDAY") return "All day";
+    var p = hhmm.split(":"), h = +p[0], m = p[1];
+    var ap = h < 12 ? "AM" : "PM";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + m + " " + ap;
+  }
+  function addMinutes(hhmm, mins){
+    var p = hhmm.split(":"), total = (+p[0])*60 + (+p[1]) + mins;
+    total = ((total % 1440) + 1440) % 1440;
+    return pad(Math.floor(total/60)) + ":" + pad(total%60);
+  }
+  function timeWithin(hhmm, start, end){ return hhmm >= start && hhmm < end; }
+
+  var RANGE_START = startOfToday();
+  var RANGE_END = addMonths(RANGE_START, CONFIG.MONTHS_AHEAD);
+  function inRange(d){ return d >= RANGE_START && d <= RANGE_END; }
+  function isOpenDay(d){ return CONFIG.OPEN_DAYS.indexOf(d.getDay()) > -1; }
+  function isClosedDate(d){ return CONFIG.CLOSED_DATES.indexOf(ymd(d)) > -1; }
+  function isBookable(d){ return isOpenDay(d) && !isClosedDate(d); }
+  function inHours(hhmm){ return timeWithin(hhmm, CONFIG.HOURS.start, CONFIG.HOURS.end); }
+
+  function typeById(id){
+    for (var i=0;i<TYPES.length;i++) if (TYPES[i].id === id) return TYPES[i];
+    return null;
+  }
+
+  /* ---------- step machine ---------- */
+  var panels = document.querySelectorAll("[data-panel]");
+  var railCells = document.querySelectorAll("#rail [data-step]");
+  var rail = document.getElementById("rail");
+
+  function go(step){
+    panels.forEach(function(p){
+      p.setAttribute("data-on", p.getAttribute("data-panel") === String(step) ? "1" : "0");
+    });
+    railCells.forEach(function(c){
+      var n = +c.getAttribute("data-step");
+      var active = (step <= 3) ? n === step : false;
+      c.setAttribute("data-on", active ? "1" : "0");
+      c.setAttribute("data-done", (step > n && step !== 5) ? "1" : "0");
+    });
+    rail.hidden = (step === 5);
+    if (step === 1){ state.date = null; state.slot = null; }
+    window.scrollTo({ top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-goto]");
+    if (b) go(+b.getAttribute("data-goto"));
+  });
+
+  /* ---------- step 1: session menu ---------- */
+  var menu = document.getElementById("menu");
+  TYPES.forEach(function(t){
+    var b = document.createElement("button");
+    b.className = "item";
+    b.type = "button";
+    b.innerHTML =
+      '<span class="item-top">' +
+        '<span class="item-name"></span>' +
+        '<span class="item-dur"></span>' +
+      '</span>' +
+      '<span class="item-note"></span>' +
+      (t.saturdayOnly ? '<span class="tag">Saturdays only</span>' : '');
+    b.querySelector(".item-name").textContent = t.name;
+    b.querySelector(".item-dur").textContent = t.durLabel;
+    b.querySelector(".item-note").textContent = t.note;
+    b.addEventListener("click", function(){
+      state.type = t;
+      document.getElementById("step2hint").textContent =
+        t.name + " \u00b7 " + t.durLabel +
+        (t.saturdayOnly ? ". This one is reserved for Saturdays, when the whole studio is free for bigger productions."
+                        : ". Any open studio day works \u2014 Tuesday through Saturday, 9am to 6pm.");
+      buildCalendar();
+      document.getElementById("slotsHost").innerHTML = "";
+      go(2);
+    });
+    menu.appendChild(b);
+  });
+
+  /* ---------- step 2: calendar (one month at a time) ---------- */
+  var calCursor = null; // first-of-month Date currently shown
+
+  function buildCalendar(){
+    calCursor = new Date(RANGE_START.getFullYear(), RANGE_START.getMonth(), 1);
+    renderCalendar();
+  }
+
+  function sameMonth(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth(); }
+
+  function renderCalendar(){
+    var host = document.getElementById("calendar");
+    host.innerHTML = "";
+    host.appendChild(monthBlock(calCursor.getFullYear(), calCursor.getMonth()));
+  }
+
+  function shiftMonth(delta){
+    var next = new Date(calCursor.getFullYear(), calCursor.getMonth()+delta, 1);
+    var floor = new Date(RANGE_START.getFullYear(), RANGE_START.getMonth(), 1);
+    var ceil = new Date(RANGE_END.getFullYear(), RANGE_END.getMonth(), 1);
+    if (next < floor || next > ceil) return;
+    calCursor = next;
+    renderCalendar();
+    document.getElementById("slotsHost").innerHTML = "";
+    state.date = null; state.slot = null;
+  }
+
+  function monthBlock(year, month){
+    var wrap = document.createElement("div");
+    wrap.className = "month";
+
+    var nav = document.createElement("div");
+    nav.className = "cal-nav";
+
+    var prevBtn = document.createElement("button");
+    prevBtn.type = "button"; prevBtn.className = "cal-nav-btn";
+    prevBtn.setAttribute("aria-label", "Previous month");
+    prevBtn.textContent = "\u2039";
+    prevBtn.disabled = sameMonth(new Date(year, month, 1), new Date(RANGE_START.getFullYear(), RANGE_START.getMonth(), 1));
+    prevBtn.addEventListener("click", function(){ shiftMonth(-1); });
+
+    var h = document.createElement("h3");
+    h.className = "month-name";
+    h.innerHTML = MONTH_NAMES[month] + "<em>" + year + "</em>";
+
+    var nextBtn = document.createElement("button");
+    nextBtn.type = "button"; nextBtn.className = "cal-nav-btn";
+    nextBtn.setAttribute("aria-label", "Next month");
+    nextBtn.textContent = "\u203a";
+    nextBtn.disabled = sameMonth(new Date(year, month, 1), new Date(RANGE_END.getFullYear(), RANGE_END.getMonth(), 1));
+    nextBtn.addEventListener("click", function(){ shiftMonth(1); });
+
+    nav.appendChild(prevBtn); nav.appendChild(h); nav.appendChild(nextBtn);
+    wrap.appendChild(nav);
+
+    var dow = document.createElement("div");
+    dow.className = "dow";
+    DOW.forEach(function(d){
+      var s = document.createElement("span");
+      s.textContent = d;
+      dow.appendChild(s);
+    });
+    wrap.appendChild(dow);
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    var first = new Date(year, month, 1);
+    var lead = (first.getDay() + 6) % 7;
+    var daysIn = new Date(year, month+1, 0).getDate();
+
+    for (var i=0; i<lead; i++){
+      var v = document.createElement("button");
+      v.className = "day void";
+      v.type = "button"; v.disabled = true; v.tabIndex = -1;
+      v.setAttribute("aria-hidden","true");
+      v.textContent = "0";
+      grid.appendChild(v);
+    }
+
+    for (var day=1; day<=daysIn; day++){
+      var d = new Date(year, month, day);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day";
+      btn.textContent = day;
+      btn.setAttribute("aria-label", prettyDate(d));
+      btn.setAttribute("data-ymd", ymd(d));
+
+      var ok = inRange(d);
+      var closed = isClosedDate(d);
+      var open = isOpenDay(d);
+      var satOk = state.type.saturdayOnly ? d.getDay() === 6 : true;
+
+      if (!ok){
+        btn.disabled = true;
+      } else if (!open || closed){
+        btn.disabled = true;
+        btn.classList.add("blocked");
+        btn.title = closed ? "Studio closed this day" : "Studio closed \u2014 Sun/Mon";
+      } else if (!satOk){
+        btn.disabled = true;
+        btn.classList.add("blocked");
+        btn.title = "Saturdays only for this session";
+      } else {
+        btn.setAttribute("aria-pressed","false");
+        btn.addEventListener("click", onPickDay);
+      }
+      grid.appendChild(btn);
+    }
+
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  function onPickDay(e){
+    document.querySelectorAll('.day[aria-pressed="true"]').forEach(function(n){
+      n.setAttribute("aria-pressed","false");
+    });
+    e.currentTarget.setAttribute("aria-pressed","true");
+    state.date = e.currentTarget.getAttribute("data-ymd");
+    state.slot = null;
+    renderSlots();
+  }
+
+  function renderSlots(){
+    var host = document.getElementById("slotsHost");
+    var t = state.type;
+    var d = parseYmd(state.date);
+
+    host.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "slots-wrap";
+
+    var lab = document.createElement("p");
+    lab.className = "eyebrow";
+    lab.textContent = "Available times \u00b7 " + prettyDate(d);
+    wrap.appendChild(lab);
+
+    var openSlots = t.allDay ? t.slots : t.slots.filter(function(s){ return inHours(s); });
+
+    if (openSlots.length){
+      var grid = document.createElement("div");
+      grid.className = "slots";
+      openSlots.forEach(function(s){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "slot";
+        b.textContent = pretty12(s);
+        b.addEventListener("click", function(){
+          state.slot = s;
+          renderReview();
+          go(3);
+        });
+        grid.appendChild(b);
+      });
+      wrap.appendChild(grid);
+    }
+
+    if (!t.allDay) wrap.appendChild(customTime(d));
+
+    host.appendChild(wrap);
+    wrap.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest" });
+  }
+
+  function customTime(d){
+    var box = document.createElement("div");
+    box.className = "custom";
+
+    var lab = document.createElement("p");
+    lab.className = "eyebrow";
+    lab.textContent = "Or request a specific time";
+    box.appendChild(lab);
+
+    var row = document.createElement("div");
+    row.className = "row";
+
+    var input = document.createElement("input");
+    input.type = "time";
+    input.setAttribute("aria-label", "Requested time");
+    input.min = CONFIG.HOURS.start;
+    input.max = CONFIG.HOURS.end;
+    input.step = 300;
+
+    var useBtn = document.createElement("button");
+    useBtn.type = "button";
+    useBtn.textContent = "Use this";
+
+    row.appendChild(input);
+    row.appendChild(useBtn);
+    box.appendChild(row);
+
+    var note = document.createElement("p");
+    note.className = "rule-note";
+    note.textContent = "Studio hours are " + pretty12(CONFIG.HOURS.start) + "\u2013" + pretty12(CONFIG.HOURS.end) + ".";
+    box.appendChild(note);
+
+    function commit(){
+      var v = input.value;
+      if (!v){
+        note.textContent = "Pick a time first.";
+        note.setAttribute("data-err","1");
+        return;
+      }
+      if (!inHours(v)){
+        note.textContent = "That's outside studio hours (" + pretty12(CONFIG.HOURS.start) + "\u2013" + pretty12(CONFIG.HOURS.end) + "). Pick a time in that window.";
+        note.setAttribute("data-err","1");
+        return;
+      }
+      note.removeAttribute("data-err");
+      state.slot = v;
+      renderReview();
+      go(3);
+    }
+
+    useBtn.addEventListener("click", commit);
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); commit(); }
+    });
+    input.addEventListener("input", function(){ note.removeAttribute("data-err"); });
+
+    return box;
+  }
+
+  /* ---------- step 3: review ---------- */
+  function refFor(){
+    var d = parseYmd(state.date);
+    return "BH-" + pad(d.getMonth()+1) + pad(d.getDate()) + "-" + state.type.code;
+  }
+  function timeRangeLabel(){
+    var t = state.type;
+    if (t.allDay) return "All day";
+    return pretty12(state.slot) + " \u2013 " + pretty12(addMinutes(state.slot, t.dur));
+  }
+  function rows(target, list){
+    var dl = document.getElementById(target);
+    dl.innerHTML = "";
+    list.forEach(function(pair){
+      var row = document.createElement("div");
+      var dt = document.createElement("dt");
+      var dd = document.createElement("dd");
+      dt.textContent = pair[0];
+      dd.innerHTML = pair[1];
+      row.appendChild(dt); row.appendChild(dd);
+      dl.appendChild(row);
+    });
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c];
+    });
+  }
+  function renderReview(){
+    rows("review", [
+      ["Session", "<b>" + esc(state.type.name) + "</b>"],
+      ["Date", esc(prettyDate(parseYmd(state.date)))],
+      ["Time", esc(timeRangeLabel())]
+    ]);
+  }
+
+  document.getElementById("submit").addEventListener("click", function(){
+    var name = document.getElementById("clientName").value.trim();
+    var email = document.getElementById("clientEmail").value.trim();
+    var errEl = document.getElementById("formErr");
+
+    if (!name){ errEl.textContent = "Enter your name."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errEl.textContent = "Enter a valid email address."; return; }
+    errEl.textContent = "";
+
+    state.name = name;
+    state.email = email;
+    state.note = document.getElementById("note").value.trim();
+
+    renderDone();
+    writeHash();
+
+    var entry = buildEntry();
+    syncBooking(entry).then(function(ok){
+      if (!ok) toast("Booking saved, but the confirmation email may be delayed.");
+    });
+
+    go(4);
+  });
+
+  /* ---------- step 4: confirmation ---------- */
+  function renderDone(){
+    rows("receipt", [
+      ["Reference", '<span class="ref">' + esc(refFor()) + '</span>'],
+      ["Session", "<b>" + esc(state.type.name) + "</b>"],
+      ["Date", esc(prettyDate(parseYmd(state.date)))],
+      ["Time", esc(timeRangeLabel())],
+      ["Name", esc(state.name)],
+      ["Email", esc(state.email)]
+    ]);
+    document.getElementById("closer").textContent =
+      "A confirmation with these details is on its way to " + state.email + ".";
+  }
+
+  function buildEntry(){
+    return {
+      ref: refFor(),
+      typeName: state.type.name,
+      date: state.date,
+      slot: state.type.allDay ? null : state.slot,
+      allDay: !!state.type.allDay,
+      dur: state.type.dur,
+      name: state.name,
+      email: state.email,
+      note: state.note,
+      company: (document.getElementById("company") || {}).value || "",
+      loggedAt: new Date().toISOString()
+    };
+  }
+
+  function syncBooking(entry){
+    return fetch("/.netlify/functions/book", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry)
+    }).then(function(res){ return res.ok; }).catch(function(){ return false; });
+  }
+
+  /* ---------- shareable link ---------- */
+  function encodeState(){
+    var payload = { t:state.type.id, d:state.date, s:state.slot, n:state.name, e:state.email, note:state.note };
+    var json = JSON.stringify(payload);
+    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decodeState(b64){
+    try{
+      var s = b64.replace(/-/g,"+").replace(/_/g,"/");
+      while (s.length % 4) s += "=";
+      var json = decodeURIComponent(escape(atob(s)));
+      return JSON.parse(json);
+    } catch(err){ return null; }
+  }
+  function shareLink(){
+    if (location.protocol === "file:") return "";
+    return location.origin + location.pathname + "#b=" + encodeState();
+  }
+  function writeHash(){
+    try{ history.replaceState(null, "", "#b=" + encodeState()); } catch(err){}
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var link = shareLink() || refFor();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){ toast("Link copied"); }).catch(function(){ legacyCopy(link); });
+    } else {
+      legacyCopy(link);
+    }
+  });
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly","");
+    ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Link copied"); } catch(err){}
+    ta.remove();
+  }
+
+  /* ---------- .ics download ---------- */
+  document.getElementById("icsBtn").addEventListener("click", function(){
+    var t = state.type;
+    var d = parseYmd(state.date);
+    var stamp = ymd(d).replace(/-/g,"");
+    var dt, dtend;
+
+    if (t.allDay){
+      var next = new Date(d.getTime() + 86400000);
+      dt    = "DTSTART;VALUE=DATE:" + stamp;
+      dtend = "DTEND;VALUE=DATE:" + ymd(next).replace(/-/g,"");
+    } else {
+      var endT = addMinutes(state.slot, t.dur);
+      var endD = d;
+      if (endT < state.slot) endD = new Date(d.getTime() + 86400000);
+      dt    = "DTSTART:" + stamp + "T" + state.slot.replace(":","") + "00";
+      dtend = "DTEND:" + ymd(endD).replace(/-/g,"") + "T" + endT.replace(":","") + "00";
+    }
+
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Bellhouse Studio//Bookings//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:" + refFor() + "-" + Date.now() + "@bellhouse",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),
+      dt,
+      dtend,
+      "SUMMARY:" + icsEsc(t.name + " \u2014 Bellhouse Studio"),
+      "DESCRIPTION:" + icsEsc(
+        "Reference " + refFor() + "." + (state.note ? " Notes: " + state.note : "")
+      ),
+      "STATUS:CONFIRMED",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+
+    download(refFor() + ".ics", lines.join("\r\n"), "text/calendar");
+    toast("Calendar file downloaded");
+  });
+  function icsEsc(s){
+    return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  }
+  function download(name, content, mime){
+    var blob = new Blob([content], { type: mime + ";charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.setAttribute("data-on","1");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.setAttribute("data-on","0"); }, 2600);
+  }
+
+  /* ---------- studio admin ---------- */
+  var ADMIN_SESSION_KEY = "bellhouse.admin.key";
+
+  document.getElementById("adminFooterLink").addEventListener("click", function(){
+    go(5);
+    var saved = null;
+    try{ saved = sessionStorage.getItem(ADMIN_SESSION_KEY); } catch(err){}
+    if (saved){ unlockAdmin(saved); } else { document.getElementById("adminKeyInput").focus(); }
+  });
+
+  document.getElementById("adminUnlockBtn").addEventListener("click", function(){
+    unlockAdmin(document.getElementById("adminKeyInput").value);
+  });
+  document.getElementById("adminKeyInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter") unlockAdmin(this.value);
+  });
+
+  function unlockAdmin(key){
+    fetchAdminAppts(key).then(function(result){
+      if (!result.ok){
+        document.getElementById("adminErr").textContent = adminErrorMessage(result.status);
+        return;
+      }
+      try{ sessionStorage.setItem(ADMIN_SESSION_KEY, key); } catch(err){}
+      document.getElementById("adminErr").textContent = "";
+      document.getElementById("adminLock").hidden = true;
+      var host = document.getElementById("apptsList");
+      host.hidden = false;
+      paintAppts(host, result.bookings, key);
+    });
+  }
+
+  function adminErrorMessage(status){
+    if (status === 401) return "Incorrect key.";
+    if (status === 429) return "Too many attempts from this connection. Try again in a few minutes.";
+    return "Couldn't reach the admin service — check your connection and try again.";
+  }
+
+  // Returns { ok, status, bookings }. `status` is null for a network-level
+  // failure (offline, functions not deployed) rather than a real HTTP
+  // response, so callers can tell "wrong key" apart from "couldn't even
+  // ask" instead of lumping both into one misleading "incorrect key".
+  function fetchAdminAppts(key){
+    return fetch("/.netlify/functions/bookings", { headers: { "X-Admin-Key": key } })
+      .then(function(res){
+        if (!res.ok) return { ok:false, status:res.status, bookings:null };
+        return res.json().then(function(data){
+          var list = (data && Array.isArray(data.bookings)) ? data.bookings : [];
+          return { ok:true, status:res.status, bookings:list };
+        });
+      })
+      .catch(function(){ return { ok:false, status:null, bookings:null }; });
+  }
+
+  function apptRow(a, onRemove){
+    var row = document.createElement("div");
+    row.className = "appt-row";
+
+    var main = document.createElement("div");
+    main.className = "appt-main";
+
+    var ref = document.createElement("span");
+    ref.className = "appt-ref";
+    ref.textContent = a.ref;
+
+    var name = document.createElement("span");
+    name.className = "appt-name";
+    name.textContent = a.typeName;
+
+    var when = document.createElement("span");
+    when.className = "appt-when";
+    var timeLabel = a.allDay ? "All day" : pretty12(a.slot) + " \u2013 " + pretty12(addMinutes(a.slot, a.dur));
+    when.textContent = prettyDate(parseYmd(a.date)) + " \u00b7 " + timeLabel;
+
+    var client = document.createElement("span");
+    client.className = "appt-client";
+    client.textContent = (a.name || "\u2014") + " \u00b7 " + (a.email || "\u2014");
+
+    main.appendChild(ref); main.appendChild(name); main.appendChild(when); main.appendChild(client);
+
+    if (a.note){
+      var note = document.createElement("span");
+      note.className = "appt-note";
+      note.textContent = a.note;
+      main.appendChild(note);
+    }
+
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "appt-remove";
+    remove.setAttribute("aria-label", "Remove " + a.ref);
+    remove.textContent = "\u00d7";
+    remove.addEventListener("click", onRemove);
+
+    row.appendChild(main);
+    row.appendChild(remove);
+    return row;
+  }
+
+  function paintAppts(host, list, key){
+    host.innerHTML = "";
+    if (!list.length){
+      var empty = document.createElement("p");
+      empty.className = "appt-empty";
+      empty.textContent = "No bookings yet.";
+      host.appendChild(empty);
+      return;
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "appts";
+    list.forEach(function(a){
+      wrap.appendChild(apptRow(a, function(){
+        var url = "/.netlify/functions/bookings?loggedAt=" + encodeURIComponent(a.loggedAt);
+        fetch(url, { method:"DELETE", headers: { "X-Admin-Key": key } }).catch(function(){}).then(function(){
+          fetchAdminAppts(key).then(function(r){ paintAppts(host, r.bookings || [], key); });
+        });
+      }));
+    });
+    host.appendChild(wrap);
+
+    var clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "btn quiet";
+    clear.style.marginTop = "18px";
+    clear.textContent = "Clear all";
+    clear.addEventListener("click", function(){
+      fetch("/.netlify/functions/bookings?all=1", { method:"DELETE", headers: { "X-Admin-Key": key } }).catch(function(){}).then(function(){
+        fetchAdminAppts(key).then(function(r){ paintAppts(host, r.bookings || [], key); });
+      });
+    });
+    host.appendChild(clear);
+  }
+
+  /* ---------- restore from a shared link ---------- */
+  function boot(){
+    var qs = new URLSearchParams(location.search);
+    var m = /(?:^|#|&)b=([A-Za-z0-9\-_]+)/.exec(location.hash);
+    if (m){
+      var p = decodeState(m[1]);
+      var t = p && typeById(p.t);
+      if (t && p.d){
+        state.type = t; state.date = p.d; state.slot = p.s;
+        state.name = p.n || ""; state.email = p.e || ""; state.note = p.note || "";
+        renderDone();
+        go(4);
+        return;
+      }
+    }
+    go(1);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "booking-service",
+  "private": true,
+  "description": "Serverless functions backing the booking page — the page itself needs no build step.",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.11"
+  }
+}

@@ -1,5 +1,13 @@
 # Bellhouse Studio — booking page
 
+![HTML](https://img.shields.io/badge/vanilla%20HTML%2FJS-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Netlify Functions](https://img.shields.io/badge/Netlify%20Functions-00C7B7?style=flat-square&logo=netlify&logoColor=white)
+![Netlify Blobs](https://img.shields.io/badge/Netlify%20Blobs-00C7B7?style=flat-square&logo=netlify&logoColor=white)
+![Resend](https://img.shields.io/badge/Resend-000?style=flat-square&logo=resend&logoColor=white)
+![No build step](https://img.shields.io/badge/build%20step-none-success?style=flat-square)
+
+<!-- DEMO: replace with a Recordly recording of picking a session → time → confirm → admin view -->
+
 A booking flow for a (fictional) portrait and branding photography studio. One static
 HTML file for the frontend, two Netlify Functions for the backend, no framework, no
 build step, no database beyond Netlify's own key-value store. I built this as a
@@ -36,6 +44,37 @@ flowchart TD
 
     J[Studio clicks<br/>'Studio login'] --> K[GET/DELETE /.netlify/functions/bookings<br/>+ X-Admin-Key header]
     K --> E
+```
+
+### One booking, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor C as Client
+    participant P as index.html
+    participant B as book.js
+    participant L as rateLimit.js
+    participant S as Netlify Blobs
+    participant R as Resend
+    actor O as Studio owner
+
+    C->>P: session type, day, time, name, email
+    P->>B: POST /.netlify/functions/book
+    B->>L: 5 per IP per 10 min?
+    L-->>B: ok
+    B->>B: honeypot, length caps, strip control chars
+    B->>S: save booking
+    Note over B,S: booking is safe before any email is tried
+    par only if RESEND_API_KEY is set
+        B->>R: "new booking" email
+        R-->>O: 📧
+    and
+        B->>R: confirmation email
+        R-->>C: 📧 (needs a verified domain)
+    end
+    B-->>P: 200 + booking reference
+    P-->>C: confirmation, .ics download, share link
 ```
 
 Storage and email are decoupled on purpose. If Resend isn't configured, or has an

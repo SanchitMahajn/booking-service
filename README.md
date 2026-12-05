@@ -6,7 +6,10 @@
 ![Resend](https://img.shields.io/badge/Resend-000?style=flat-square&logo=resend&logoColor=white)
 ![No build step](https://img.shields.io/badge/build%20step-none-success?style=flat-square)
 
-<!-- DEMO: replace with a Recordly recording of picking a session → time → confirm → admin view -->
+<p align="center">
+  <a href="docs/demo.mp4"><img src="docs/demo.gif" alt="Bellhouse Studio booking page demo: picking a session, a time, confirming, and the studio view" width="800"></a>
+  <br><sub>▶ Click for the full video with sound</sub>
+</p>
 
 A booking flow for a (fictional) portrait and branding photography studio. One static
 HTML file for the frontend, two Netlify Functions for the backend, no framework, no
